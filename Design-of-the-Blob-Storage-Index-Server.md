@@ -30,7 +30,7 @@ type BlobStorageSlice = (file_name: String, byte_offset: u64, num_bytes: u64)
 - `ReadLock : (key: String, node_id: String) -> () | ErrDoesntExist`
 1. Lookup the chunk file for `key`.
 2. Wait for read lock on the chunk file / `key`. Specifically:
-   1. Any read-read concurrency of the same chunk file is always allowed
+   1. Any read-read concurrency of the same chunk file is always allowed.
    2. Read-write of the same chunk file is allowed for the same `node_id`, if the `key` is different.
 
 
@@ -38,3 +38,10 @@ type BlobStorageSlice = (file_name: String, byte_offset: u64, num_bytes: u64)
 - `ReadUnlock : (key: String, node_id: String) -> () | ErrWasntReadLocked | ErrDoesntExist`
 1. Lookup the chunk file for `key`.
 2. Release read lock (see above).
+
+# Concurrency Model
+
+- Read-read is always allowed.
+- Write-write on the same chunk file is **not** allowed.
+- Read-write on the same chunk file is allowed for the same `node_id` for different `key`s.
+- Read-write on the same chunk file and same `key` is **not** allowed.
