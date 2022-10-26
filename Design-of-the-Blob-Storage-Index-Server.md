@@ -50,7 +50,7 @@ type BlobStorageSlice = (file_name: String, byte_offset: u64, num_bytes: u64)
 
 ## Writing a new object:
 
-```
+```rust
 let name = "foo";
 let bytes = [0x41, ...];
 let (slice, needs_file_creation) = CreateAndLock(name, bytes.len(), MY_NODE_ID);
@@ -65,7 +65,7 @@ CreateUnlock(name, MY_NODE_ID);
 
 ## Reading an object:
 
-```
+```rust
 let name = "foo";
 let slice = Lookup(name);
 
