@@ -45,3 +45,32 @@ type BlobStorageSlice = (file_name: String, byte_offset: u64, num_bytes: u64)
 - Write-write on the same chunk file is **not** allowed.
 - Read-write on the same chunk file is allowed for the same `node_id` for different `key`s.
 - Read-write on the same chunk file and same `key` is **not** allowed.
+
+# Example client usage pseudo-code
+
+## Writing a new object:
+
+```
+let name = "foo";
+let bytes = [0x41, ...];
+let (slice, needs_file_creation) = CreateAndLock(name, bytes.len(), MY_NODE_ID);
+if needs_file_creation {
+  create slice.file_name
+}
+let f = fopen(slice.file_name);
+fseek(f, slice.byte_offset);
+fwrite(f, bytes);
+CreateUnlock(name, MY_NODE_ID);
+```
+
+## Reading an object:
+
+```
+let name = "foo";
+let slice = Lookup(name);
+
+ReadLock(name, MY_NODE_ID);
+let f = fopen(slice.file_name);
+fseek(f, slice.byte_offset);
+let bytes = fread(f);
+ReadUnlock(name, MY_NODE_ID);
