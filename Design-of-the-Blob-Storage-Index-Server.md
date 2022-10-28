@@ -4,7 +4,7 @@
 type BlobStorageSlice = (file_name: String, byte_offset: u64, num_bytes: u64)
 ```
 
-## `Create`
+## `CreateAndLock`
 - `CreateAndLock : (node_id: String) -> List (key: String, num_bytes: u64) -> (file_name: String, needs_file_creation: bool, byte_offset: u64) | ErrAlreadyExists`
 1. Make sure all `key`s do not already exist.
 2. Choose a chunk file (`file_name`) in which to allocate all `num_bytes` for all keys, or choose to make a new chunk file. Note that all given keys will be allocated in the same chunk file
