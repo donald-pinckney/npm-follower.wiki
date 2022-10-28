@@ -39,8 +39,9 @@ Necessary guarantee: If a read is allowed by `Lookup`, it must be for a part of 
 ## Writing a new object:
 
 ```rust
-let blob_data = {"foo": [0x41, ...], "bar": [0x49, ...]};
-let (file_name, needs_file_creation, byte_offset) = CreateAndLock(MY_NODE_ID, blob_data.iter());
+let blob_data = [("foo", [0x41, ...]), ("bar", [0x49, ...])];
+let blob_sizes: Vec<(String, u64)> = blob_data.map(|(x, b)| (x, b.len()));
+let (file_name, needs_file_creation, byte_offset) = CreateAndLock(MY_NODE_ID, blob_sizes);
 if needs_file_creation {
   create file_name
 }
